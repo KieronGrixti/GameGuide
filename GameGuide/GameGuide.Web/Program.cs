@@ -1,3 +1,6 @@
+using GameGuide.Web.Data;
+using Microsoft.EntityFrameworkCore;
+
 namespace GameGuide.Web
 {
     public class Program
@@ -8,6 +11,14 @@ namespace GameGuide.Web
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+            // Add services to the container.
+            builder.Services.AddControllersWithViews();
+            // Inject DbContext into the services of our application
+            builder.Services.AddDbContext<GameGuideDbContext>(
+                options => options.UseSqlServer(
+                    builder.Configuration.GetConnectionString("GameGuideDbConnectionString"))
+                );
 
             var app = builder.Build();
 
