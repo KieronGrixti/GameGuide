@@ -1,0 +1,13 @@
+{
+  "type": "object",
+  "properties": {
+    "isGameCover": { "type": "boolean" },
+    "gameName": { "type": ["string", "null"] },
+    "storyHours": { "type": ["integer", "null"] },
+    "completionHours": { "type": ["integer", "null"] },
+    "platinumHours": { "type": ["integer", "null"] },
+    "notes": { "type": "string" }
+  },
+  "required": ["isGameCover", "gameName", "storyHours", "completionHours", "platinumHours", "notes"],
+  "additionalProperties": false
+}
