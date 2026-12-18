@@ -1,6 +1,7 @@
 using GameGuide.Web.Data;
-using Microsoft.EntityFrameworkCore;
+using GameGuide.Web.Repositories;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 
 namespace GameGuide.Web
 {
@@ -13,8 +14,6 @@ namespace GameGuide.Web
             // Add services to the container.
             builder.Services.AddControllersWithViews();
 
-            // Add services to the container.
-            builder.Services.AddControllersWithViews();
             // Inject DbContext into the services of our application
             builder.Services.AddDbContext<GameGuideDbContext>(
                 options => options.UseSqlServer(
@@ -29,6 +28,15 @@ namespace GameGuide.Web
             {
                 options.LoginPath = "/Account/Login";
             });
+
+            // Inject CloudinaryImageRepository into the services of our application
+            builder.Services.AddScoped<IImageRepository, CloudinaryImageRepository>();
+
+            // Inject CodexRepository into the services of our application
+            builder.Services.AddScoped<ICodexRepository, CodexRepository>();
+
+            // Inject GameCheckRepository into the services of our application
+            builder.Services.AddScoped<IGameCheckRepository, GameCheckRepository>();
 
             var app = builder.Build();
 
@@ -62,8 +70,6 @@ namespace GameGuide.Web
 
             app.UseHttpsRedirection();
             app.UseStaticFiles();
-
-            app.UseRouting();
 
             app.UseRouting();
 
