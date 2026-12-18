@@ -27,7 +27,7 @@ namespace GameGuide.Web.Controllers
 
             if (result.Succeeded)
                 // Signed in - the session cookie has been created
-                return RedirectToAction("Index", "Home");
+                return RedirectToAction("New", "GameChecks");
             else
             {
                 // Wrong email or password

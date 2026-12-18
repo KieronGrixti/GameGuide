@@ -57,10 +57,10 @@ namespace GameGuide.Web.Repositories
 
         public string GetLargeUrl(string publicId)
         {
-            // Larger image for the result page, limited to 600px wide (never stretched)
+            // Larger image for the result page: always 400 x 500, the whole cover fits inside (padded if needed)
             var client = new Cloudinary(account);
             return client.Api.UrlImgUp.Secure(true)
-                .Transform(new Transformation().Width(600).Crop("limit"))
+                .Transform(new Transformation().Width(400).Height(500).Crop("pad").Background("white"))
                 .BuildUrl(publicId);
         }
     }

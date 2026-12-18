@@ -1,0 +1,84 @@
+﻿@{
+    ViewData["Title"] = "New check";
+}
+
+<div class="bg-secondary bg-opacity-10 py-2">
+    <div class="container">
+        <h1>New Check</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    <p>Upload a photo of a video game cover. Game Guide will identify the game and estimate how long it takes to finish.</p>
+
+    <div class="card">
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">Game cover image (JPG, PNG or WEBP, max 5 MB)</label>
+                <input class="form-control" type="file" id="fileInput" accept=".jpg,.jpeg,.png,.webp" />
+            </div>
+            <div class="mb-3">
+                <button type="button" class="btn btn-dark" id="analyseButton">Analyse cover</button>
+            </div>
+
+            <div class="alert alert-danger d-none" id="errorMessage"></div>
+
+            <div class="d-none" id="loadingMessage">
+                <div class="spinner-border spinner-border-sm" role="status"></div>
+                <span class="ms-2">Analysing the cover, this can take up to 20 seconds...</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        const fileInput = document.getElementById("fileInput");
+        const analyseButton = document.getElementById("analyseButton");
+        const errorMessage = document.getElementById("errorMessage");
+        const loadingMessage = document.getElementById("loadingMessage");
+
+        // Show a message in the red alert box
+        function showError(text) {
+            errorMessage.textContent = text;
+            errorMessage.classList.remove("d-none");
+        }
+
+        analyseButton.addEventListener("click", async function () {
+            errorMessage.classList.add("d-none");
+
+            if (fileInput.files.length === 0) {
+                showError("Please choose an image first.");
+                return;
+            }
+
+            // Put the chosen file in a form, under the key "file"
+            const formData = new FormData();
+            formData.append("file", fileInput.files[0]);
+
+            analyseButton.disabled = true;
+            loadingMessage.classList.remove("d-none");
+
+            try {
+                // Send it to our API - the session cookie is sent automatically by the browser
+                const response = await fetch("/api/analyse", { method: "POST", body: formData });
+                const data = await response.json();
+
+                if (response.ok) {
+                    // 200 OK - open the saved result
+                    window.location.href = "/GameChecks/Result/" + data.id;
+                } else {
+                    // 400, 401 or 503 - show the API's message
+                    showError(data.error || data.detail || "Something went wrong. Please try again.");
+                }
+            }
+            catch (e) {
+                showError("Could not reach the server. Please try again.");
+            }
+            finally {
+                analyseButton.disabled = false;
+                loadingMessage.classList.add("d-none");
+            }
+        });
+    </script>
+}

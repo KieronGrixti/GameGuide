@@ -1,0 +1,50 @@
+﻿@using GameGuide.Web.Models.ViewModels
+@model List<HistoryItem>
+@{
+    ViewData["Title"] = "History";
+}
+
+<div class="bg-secondary bg-opacity-10 py-2">
+    <div class="container">
+        <h1>My History</h1>
+    </div>
+</div>
+
+<div class="container py-5">
+    @if (Model == null || Model.Count == 0)
+    {
+        <div class="alert alert-info">
+            You have no checks yet. <a asp-controller="GameChecks" asp-action="New">Upload your first game cover</a>.
+        </div>
+    }
+    else
+    {
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Cover</th>
+                    <th>Game</th>
+                    <th>Date</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (HistoryItem item in Model)
+                {
+                    <tr>
+                        <td>
+                            <img src="@item.ThumbnailUrl" class="rounded" alt="Cover thumbnail" />
+                        </td>
+                        <td>@(item.IsGameCover? item.GameName: "Not a game cover")</td>
+                        <td>@item.CheckedDate.ToString("dd MMM yyyy")</td>
+                        <td>
+                            <a asp-controller="GameChecks"
+                               asp-action="Result"
+                               asp-route-id="@item.Id">View result</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

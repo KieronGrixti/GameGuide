@@ -1,8 +1,53 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="bg-secondary bg-opacity-10 py-5">
+    <div class="container text-center">
+        <h1 class="display-4 fw-bold">Game Guide</h1>
+        <p class="lead mb-4">Upload a game cover and find out how long it takes to finish the story, reach 100% and earn the PlayStation Platinum trophy.</p>
+
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <a class="btn btn-dark btn-lg me-2" asp-controller="GameChecks" asp-action="New">Start a new check</a>
+            <a class="btn btn-outline-dark btn-lg" asp-controller="GameChecks" asp-action="History">View history</a>
+        }
+        else
+        {
+            <a class="btn btn-dark btn-lg" asp-controller="Account" asp-action="Login">Sign in to get started</a>
+        }
+    </div>
+</div>
+
+<div class="container py-5">
+    <h2 class="text-center fw-bold mb-4">How it works</h2>
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body">
+                    <span class="badge rounded-pill bg-dark fs-5 mb-3">1</span>
+                    <h5 class="card-title fw-bold">Upload</h5>
+                    <p class="card-text">Choose a photo of a video game cover.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body">
+                    <span class="badge rounded-pill bg-dark fs-5 mb-3">2</span>
+                    <h5 class="card-title fw-bold">Analyse</h5>
+                    <p class="card-text">AI identifies the game and estimates the story, 100% and Platinum times.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm text-center">
+                <div class="card-body">
+                    <span class="badge rounded-pill bg-dark fs-5 mb-3">3</span>
+                    <h5 class="card-title fw-bold">Keep track</h5>
+                    <p class="card-text">Every result is saved to your own history, so you can look back at it anytime.</p>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
