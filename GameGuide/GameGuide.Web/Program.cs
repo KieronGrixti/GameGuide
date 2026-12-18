@@ -27,6 +27,18 @@ namespace GameGuide.Web
             builder.Services.ConfigureApplicationCookie(options =>
             {
                 options.LoginPath = "/Account/Login";
+
+                // For the API (/api/...), reply 401 Unauthorized with a message instead of redirecting to the login page
+                options.Events.OnRedirectToLogin = context =>
+                {
+                    if (context.Request.Path.StartsWithSegments("/api"))
+                    {
+                        context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                        return context.Response.WriteAsJsonAsync(new { error = "You must be signed in. The session cookie is missing or invalid." });
+                    }
+                    context.Response.Redirect(context.RedirectUri);
+                    return Task.CompletedTask;
+                };
             });
 
             // Inject CloudinaryImageRepository into the services of our application
